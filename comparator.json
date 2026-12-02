@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos169.erdos_169.variants.two_thirds",
+    "Erdos169.erdos_169.variants.const_gt_half"
+  ],
+  "definition_names": [
+    "Set.IsAPOfLengthWith", "Set.IsAPOfLength", "Set.IsAPOfLengthFree", "ContainsMonoAPofLength",
+    "Erdos138.monoAP_guarantee_set", "Erdos138.monoAPNumber", "Erdos138.W", "Erdos169.f"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

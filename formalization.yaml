@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 169: f(k) > (2/3) log W(k)"
+  description: >-
+    Let f(k) be the supremum of the sum of 1/n over sets of positive integers with no k-term
+    arithmetic progression, and W(k) the two-colour van der Waerden number. Erdős and Graham
+    observed f(k) >= (1/2) log W(k) and asked to improve the constant 1/2. This formalization
+    proves f(k) > (2/3) log W(k) for every k >= 3, by lifting a good two-colouring of [1, W(k) - 1]
+    with Walker's digit construction. The question whether f(k)/log W(k) tends to infinity stays
+    open.
+  authors:
+    - "Manan Gupta"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Manan Gupta"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B25", "05D10"]
+
+sources:
+  - title: "f(k) > (2/3) log W(k) for every k >= 3"
+    type: original-proof
+    relationship: other
+    note: >-
+      First presented in this formalization and in google-deepmind/formal-conjectures#8266.
+  - title: "Old and new problems and results in combinatorial number theory: van der Waerden's theorem and related topics"
+    authors:
+      - "P. Erdős"
+      - "R. L. Graham"
+    type: article
+    location: "Enseign. Math. (1979), 325-344"
+    relationship: background
+    note: "Asks to improve the constant 1/2."
+  - title: "Integer sets of large harmonic sum which avoid long arithmetic progressions"
+    authors:
+      - "A. Walker"
+    type: preprint
+    id: "arXiv:2203.06045"
+    relationship: background
+    note: "The digit lifting construction used in the proof."
+  - title: "Erdős Problem 169"
+    authors:
+      - "T. Bloom"
+    type: web discussion
+    location: "https://www.erdosproblems.com/169"
+    relationship: background
+    note: "Statement of the problem."
+
+related_formalizations:
+  - id: "https://github.com/mnn31/erdos-lean/blob/0863e61864cfbb8306e453b8eb5f6d9fc48a669a/ErdosLean/Erdos169.lean"
+    relationship: supersedes
+    note: "The same proof on Lean 4.33.1."
+
+status:
+  scope: >-
+    Formalized: the two statements in Challenge.lean. Not claimed: whether f(k)/log W(k) tends
+    to infinity, the main question of Erdős Problem 169.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus"]
+      framework: "Claude Code"
+      tool_setup: "Proofs and Lean formalization assisted with Claude (Anthropic): agents found the argument and wrote the Lean proof; agent referees checked it."
+      cost:
+        wall_time: "about a day of agent runs"
+        spend_usd: "subscription-based"
+        hardware: "API-only, plus a local machine for Lean builds"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "Manan Gupta directed the work, checked the build and axioms, and is responsible for this submission."
+
+fidelity:
+  divergences: "None known. The definitions are copied verbatim from formal-conjectures."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "none"
+  notes: "Three agent referees checked the argument; the formal-conjectures statements were approved by a reviewer on PR #8266."
+
+alignment:
+  namespace: "Erdos169"
+  statements:
+    - source: "Erdős and Graham (1979), constant above 1/2"
+      lean: "Erdos169.erdos_169.variants.two_thirds"
+      module: "Challenge"
+      status: "proved"
+      note: "f(k) > (2/3) log W(k) for k >= 3."
+    - source: "Erdős and Graham (1979), constant above 1/2"
+      lean: "Erdos169.erdos_169.variants.const_gt_half"
+      module: "Challenge"
+      status: "proved"
+      note: "Some c > 1/2 works for all k >= 3."
+
+acknowledgements: "Built on Mathlib. The definitions and statements follow the formal-conjectures project."
