@@ -82,7 +82,9 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "none"
+    - "AI agent referee: logic"
+    - "AI agent referee: sources"
+    - "AI agent referee: novelty"
   notes: "Separate AI agent referees (logic, sources, novelty) checked the mathematics before formalization. No human has reviewed this package; correctness of the Lean proof rests on the Lean kernel and Comparator."
 
 alignment:
