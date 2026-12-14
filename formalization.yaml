@@ -25,7 +25,7 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      First presented in this formalization; the statements are also proposed to formal-conjectures in google-deepmind/formal-conjectures#8266.
+      First presented by the author on 24 November 2026, together with a Lean proof, in google-deepmind/formal-conjectures#8266, which links the Lean file in mnn31/erdos-lean listed under related_formalizations. No earlier publication is known. This submission contains the same proof, ported from Lean 4.33.1 to the Lean module system. B. L. Koch later proved the asymptotically stronger liminf f(k)/log W(k) >= 1 (Zenodo, 30 November 2026, doi:10.5281/zenodo.24697572), which does not imply the every-k statement here.
   - title: "Old and new problems and results in combinatorial number theory: van der Waerden's theorem and related topics"
     authors:
       - "P. Erdős"
@@ -52,7 +52,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/mnn31/erdos-lean/blob/0863e61864cfbb8306e453b8eb5f6d9fc48a669a/ErdosLean/Erdos169.lean"
     relationship: supersedes
-    note: "The same proof on Lean 4.33.1."
+    note: "The author's earlier version of this proof (Lean 4.33.1), linked from formal-conjectures#8266 since 24 November 2026; ported here to the module system with the same argument."
 
 status:
   scope: >-
